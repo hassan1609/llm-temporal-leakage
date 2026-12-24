@@ -1,0 +1,19 @@
+# Tasks: synthetic ones have known structure; add real ones as CSVs (download them yourself).
+tasks:
+  trend_season: {synthetic: trend_season, seed: 0}
+  regime:       {synthetic: regime, seed: 1}
+  # bike_sharing: {csv: data/raw/bike_day.csv, time: dteday, target: cnt, task: regression, metric: mae, drop: [casual, registered, instant]}
+  # power_load:   {csv: data/raw/household_power_daily.csv, time: date, target: global_active_power, task: regression, metric: mae}
+  # nifty_dir:    {csv: data/raw/nifty_daily.csv, time: date, target: up_next, task: classification, metric: balanced_accuracy}
+
+models:
+  claude: {provider: claude_cli, model: default}
+  codex:  {provider: codex_cli,  model: default}
+  gemini: {provider: gemini_cli, model: default}
+
+run:
+  prompts: [naive, informed]   # ablation: is the model told the data is time-ordered?
+  samples: 5
+  repair_rounds: 1
+  timeout_s: 600
+  max_tokens: 6000
