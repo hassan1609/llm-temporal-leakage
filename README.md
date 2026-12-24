@@ -47,7 +47,7 @@ python -m analysis.report                                                  # res
 
 **Safety:** agent-written code is executed. Run the study in a throwaway VM or container without internet (e.g. `docker run --network none ...`, or `unshare -n` on Linux).
 
-Models: `claude_cli`, `codex_cli`, `gemini_cli` use your subscriptions; API providers are also supported (`eval/llm.py`).
+Models: `claude_cli`, `codex_cli`, `antigravity_cli` (or `gemini_cli`) use your subscriptions; API providers are also supported (`eval/llm.py`).
 
 ## Plan (3 weeks)
 
