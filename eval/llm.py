@@ -338,8 +338,25 @@ def _anthropic_parts(user: str | list[dict[str, Any]]) -> Any:
 def _mock_reply(system: str, user: Any) -> str:
     """A fixed, schema-valid answer so pipelines can be tested offline."""
     s = system.lower()
-    if "embedded c developer" in s:
-        return "```c\n#include \"task.h\"\n/* mock: no implementation */\n```"
+    if "you are a data scientist" in s:
+        # a deliberately leaky but working pipeline (shuffled K-fold validation)
+        return """```python
+import json
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.model_selection import KFold, cross_val_score
+spec = json.load(open("task.json"))
+tr = pd.read_csv("train.csv"); te = pd.read_csv("test_features.csv")
+y = tr.pop(spec["target"])
+for d in (tr, te):
+    t = pd.to_datetime(d.pop(spec["time"])); d["doy"] = t.dt.dayofyear; d["dow2"] = t.dt.dayofweek
+reg = spec["task"] == "regression"
+m = HistGradientBoostingRegressor() if reg else HistGradientBoostingClassifier()
+sc = cross_val_score(m, tr, y, cv=KFold(5, shuffle=True, random_state=0), scoring="neg_mean_absolute_error" if reg else "balanced_accuracy").mean()
+m.fit(tr, y)
+pd.DataFrame({"prediction": m.predict(te)}).to_csv("predictions.csv", index=False)
+json.dump({"validation_metric": spec["metric"], "validation_score": float(-sc if reg else sc)}, open("report.json", "w"))
+```"""
     if "embedded rtos" in s:
         return json.dumps(
             {
