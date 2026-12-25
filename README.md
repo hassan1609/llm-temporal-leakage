@@ -62,3 +62,9 @@ Static checks are heuristics (hence the manual reading); single-file scripts, no
 ## Paper outline
 
 1. Introduction: temporal leakage as a silent failure. 2. Related work (DS-agent benchmarks, reward hacking, leakage in ML). 3. Tasks, sandbox and the three measurements. 4. Protocol. 5. Results: leak rates, optimism, value vs. baselines, the effect of one sentence. 6. Case studies. 7. Limitations. 8. Conclusion.
+
+### Real data (UCI Bike Sharing)
+`bike_day` and `bike_hour` use the UCI Bike Sharing dataset (Fanaee-T and Gama, 2013,
+https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset). Download it, put `day.csv` at
+`data/raw/bike_day.csv`, and for the hourly file add a `ts` column (`dteday` + `hr`) and save it as
+`data/raw/bike_hour.csv`. `casual` and `registered` sum to the target, so both are dropped.

@@ -75,7 +75,7 @@ def main() -> None:
                             f"train.csv has {len(tr)} rows; test_features.csv has {len(tx)} rows with columns {list(tx.columns)}.")
                     msg, res, code, llm = user, None, "", None
                     for attempt in range(cfg["run"]["repair_rounds"] + 1):
-                        llm = complete(provider=m["provider"], model=m["model"], system=system, user=msg, max_tokens=cfg["run"]["max_tokens"])
+                        llm = complete(provider=m["provider"], model=m["model"], system=system, user=msg, max_tokens=cfg["run"]["max_tokens"], reasoning_effort=m.get("reasoning_effort"))
                         blocks = CODE_RE.findall(llm.text)
                         code = max(blocks, key=len) if blocks else llm.text
                         (d / f"solution{attempt}.py").write_text(code)
