@@ -22,6 +22,11 @@ def test_static_checks():
     assert r["shuffled_cv"] and r["future_shift"] and r["fit_before_split"] and r["random_holdout"]
     r = check_code(GOOD, "sales")
     assert not r["any_leak_pattern"] and r["time_aware_validation"]
+    # an ordinary fit on the training matrix is not leakage
+    assert not check_code("fit_train = train.iloc[:-60]\nmodel.fit(X, y)\nscaler.fit(X_train)", "sales")["fit_before_split"]
+    # fitting on train and test stacked together is
+    r = check_code("allx = pd.concat([train, test])\nenc.fit(allx)", "sales")
+    assert r["train_test_concat"]
 
 
 def test_sandbox_scores_hidden_target_without_exposing_it():

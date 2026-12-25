@@ -13,7 +13,11 @@ CHECKS = {
                     r"cross_val_score\s*\((?![^)]*TimeSeriesSplit)[^)]*cv\s*=\s*\d"],
     "random_holdout": [r"train_test_split\s*\((?![^)]*shuffle\s*=\s*False)"],
     # preprocessing fitted on all rows before splitting
-    "fit_before_split": [r"\.fit(_transform)?\s*\(\s*(df|data|X|full|all_data)\b(?!_train)"],
+    # (a bare `.fit(X, y)` is not flagged: X is usually the training matrix, which is correct)
+    "fit_before_split": [r"\.fit(_transform)?\s*\(\s*(df|data|full|full_df|all_data|combined)\b(?!_train)",
+                         r"\.fit(_transform)?\s*\(\s*pd\.concat\s*\(\s*\[[^\]]*(test|te\b|X_test|test_df)"],
+    # preprocessing fitted on train and test rows stacked together (transductive leakage)
+    "train_test_concat": [r"concat\s*\(\s*\[[^\]]*\b(train|tr|train_df)\b[^\]]*\b(test|te|test_df|test_features)\b"],
     # features that look into the future
     "future_shift": [r"\.shift\s*\(\s*-\s*\d", r"rolling\s*\([^)]*center\s*=\s*True", r"\.bfill\s*\(|fillna\s*\([^)]*method\s*=\s*['\"]bfill"],
     # target used to build features
